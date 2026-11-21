@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>家計簿</h1>
+
+    <div class="dashboard-layout">
+      <section class="entry-panel" aria-labelledby="entry-heading">
+        <h2 id="entry-heading">収支を登録</h2>
+        <form>
+          <p>
+            <label for="entry-date">日付</label>
+            <input type="date" id="entry-date" name="date" required>
+          </p>
+          <p>
+            <label for="entry-item">品目</label>
+            <input type="text" id="entry-item" name="item" required>
+          </p>
+          <p>
+            <label for="entry-type">収支区分</label>
+            <select id="entry-type" name="type" required>
+              <option value="expense">支出</option>
+              <option value="income">収入</option>
+            </select>
+          </p>
+          <p>
+            <label for="entry-amount">金額（円）</label>
+            <input type="number" id="entry-amount" name="amount" min="1" step="1" required>
+          </p>
+          <button type="submit">追加</button>
+        </form>
+      </section>
+
+      <div class="overview">
+        <section class="list-panel" aria-labelledby="list-heading">
+          <h2 id="list-heading">収支一覧</h2>
+          <div class="table-wrapper">
+            <table>
+              <caption>登録された収支</caption>
+              <thead>
+                <tr>
+                  <th scope="col">日付</th>
+                  <th scope="col">品目</th>
+                  <th scope="col">収支区分</th>
+                  <th scope="col">金額</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="total-panel" aria-labelledby="total-heading">
+          <h2 id="total-heading">合計金額</h2>
+          <p><output name="total">0円</output></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
